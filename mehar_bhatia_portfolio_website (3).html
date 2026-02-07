@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mehar Bhatia | Growth‑Focused Digital Marketer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      /* Eye‑soothing, professional & futuristic palette */
+      --accent: #9ad7ff;           /* soft sky blue */
+      --accent-strong: #7ef0c8;    /* mint teal */
+      --accent-blue: #6bc7ff;      /* calm futuristic blue */
+      --accent-purple: #b8a7ff;    /* muted lavender */
+      --accent-pink: #f2a1ff;      /* soft magenta glow */
+      --accent-orange: #ffd166;    /* warm highlight (very subtle) */
+
+      --glass-bg: rgba(255,255,255,0.18);
+      --glass-border: rgba(255,255,255,0.35);
+      --glass-highlight: rgba(255,255,255,0.75);
+      --dark: #02020a;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background:
+        radial-gradient(1200px 600px at 20% -10%, #1b2a4e, transparent),
+        radial-gradient(900px 500px at 80% 10%, #0f3a5f, transparent),
+        radial-gradient(700px 400px at 50% 90%, #2a145a, transparent),
+        linear-gradient(180deg, #02020b, #020215);
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Liquid background blobs */
+    .orb {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle at 30% 30%, #ffffff80, transparent 60%),
+                  radial-gradient(circle, var(--accent), transparent 70%);
+      opacity: 0.22;
+      filter: blur(40px);
+      z-index: -1;
+      animation: float 16s ease-in-out infinite;
+    }
+
+    .orb.one { top: -120px; left: -120px; }
+    .orb.two { top: 35%; right: -160px; animation-delay: 3s; }
+    .orb.three { bottom: 5%; left: -160px; animation-delay: 6s; }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) translateX(0); }
+      50% { transform: translateY(-60px) translateX(30px); }
+    }
+
+    header {
+      min-height: 100vh;
+      padding: 90px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    header h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(64px, 10vw, 96px);
+      letter-spacing: 4px;
+      line-height: 1;
+      margin: 0;
+      background: linear-gradient(180deg, #ffffff, #b8f7ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      font-size: 18px;
+      margin-top: 18px;
+      opacity: 0.85;
+    }
+
+    section {
+      padding: 120px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .big-text {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(42px, 6vw, 64px);
+      line-height: 1.1;
+      margin-bottom: 52px;
+      background: linear-gradient(180deg, #ffffff, #c7fbff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Apple Liquid Glass + One UI cards */
+    .glass {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.32), rgba(255,255,255,0.10)),
+        radial-gradient(120% 120% at 0% 0%, var(--accent-purple), transparent 65%),
+        radial-gradient(120% 120% at 100% 100%, var(--accent-blue), transparent 65%);
+      backdrop-filter: blur(42px) saturate(220%);
+      -webkit-backdrop-filter: blur(42px) saturate(220%);
+      border-radius: 56px;
+      padding: 60px;
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 -1px 0 rgba(255,255,255,0.25),
+        0 60px 180px rgba(0,0,0,0.85);
+      transition: transform 0.6s cubic-bezier(.2,.9,.2,1), box-shadow 0.6s ease;
+    }
+
+    .glass:hover {
+      transform: translateY(-14px) scale(1.03);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.85),
+        0 90px 240px rgba(0,0,0,0.95);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      margin-top: 70px;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 48px 22px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.05)),
+        radial-gradient(120% 120% at 50% 0%, var(--accent-strong), transparent 70%);
+      border-radius: 32px;
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(24px) saturate(200%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.6),
+        0 30px 90px rgba(0,0,0,0.7);
+      transition: transform 0.5s cubic-bezier(.2,.9,.2,1), box-shadow 0.5s ease;
+    }
+
+    .stat:hover {
+      transform: translateY(-12px) scale(1.05);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.8),
+        0 60px 160px rgba(0,0,0,0.9);
+    }
+
+    .stat h3 {
+      font-family: 'Anton', sans-serif;
+      font-size: 52px;
+      margin: 0;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 34px;
+    }
+
+    .service {
+      padding: 56px;
+      border-radius: 56px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.36), rgba(255,255,255,0.08)),
+        radial-gradient(120% 120% at 0% 0%, var(--accent-blue), transparent 65%),
+        radial-gradient(120% 120% at 100% 100%, var(--accent-purple), transparent 65%);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(40px) saturate(220%);
+      -webkit-backdrop-filter: blur(40px) saturate(220%);
+      transition: transform 0.6s cubic-bezier(.2,.9,.2,1), box-shadow 0.6s ease;
+      position: relative;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.7),
+        inset 0 -1px 0 rgba(255,255,255,0.25),
+        0 50px 160px rgba(0,0,0,0.85);
+    }
+
+    .service:hover {
+      transform: translateY(-16px) scale(1.05);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.85),
+        0 90px 240px rgba(0,0,0,0.95);
+    }
+
+    .service:hover {
+      transform: translateY(-18px) scale(1.03);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.75),
+        0 60px 160px rgba(0,0,0,0.9);
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 26px;
+      text-align: center;
+    }
+
+    footer {
+      padding: 90px 20px;
+      text-align: center;
+      font-size: 14px;
+      opacity: 0.6;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    a { color: var(--accent); text-decoration: none; position: relative; }
+
+    /* Universal interactive hover behaviour */
+    button, .service, .glass, a {
+      cursor: pointer;
+    }
+
+    /* Button style (for future CTAs) */
+    .btn {
+      display: inline-block;
+      padding: 16px 36px;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0.15)),
+        radial-gradient(120% 120% at 0% 0%, var(--accent-blue), transparent 60%),
+        radial-gradient(120% 120% at 100% 100%, var(--accent-purple), transparent 60%);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(24px) saturate(200%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.8),
+        0 20px 60px rgba(0,0,0,0.6);
+      transition: transform 0.45s cubic-bezier(.2,.9,.2,1), box-shadow 0.45s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-6px) scale(1.04);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.9),
+        0 40px 120px rgba(0,0,0,0.9);
+    }
+
+    /* Link hover polish */
+    a:hover {
+      opacity: 0.9;
+      text-shadow: 0 0 12px rgba(154,215,255,0.6);
+    }
+    .accent { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<div class="orb one"></div>
+<div class="orb two"></div>
+<div class="orb three"></div>
+<div class="cube one"></div>
+<div class="cube two"></div>
+
+<header>
+  <div>
+    <h1>MEHAR<br><span class="accent">BHATIA</span></h1>
+    <p>DRIVING GROWTH. NOT JUST ENGAGEMENT.</p>
+    <p>Social Media Manager & Digital Marketer · Chandigarh / Delhi</p>
+  </div>
+</header>
+
+<section>
+  <div class="big-text">I’M NOT JUST A MARKETER.<br><span class="accent">I’M A GROWTH PARTNER.</span></div>
+  <div class="glass">
+    <p>I help brands grow through ROI‑focused social media, paid ads, and content strategies. With hands‑on experience managing real clients and campaigns, my work blends creativity, data, and execution that actually converts.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><h3>1+</h3><p>Years Experience</p></div>
+    <div class="stat"><h3>15+</h3><p>Brands Managed</p></div>
+    <div class="stat"><h3>₹₹₹</h3><p>Ad Spend Optimised</p></div>
+    <div class="stat"><h3>100%</h3><p>Client‑First Approach</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="big-text">PROJECTS & BRANDS</div>
+  <div class="services">
+    <div class="service">Vault Panchkula</div>
+    <div class="service">FLounge by FTV Mohali</div>
+    <div class="service">Dimokaa</div>
+    <div class="service">Sago & Seville by Badshah</div>
+    <div class="service">Troth Healthtech</div>
+    <div class="service">Chhota Banaras</div>
+    <div class="service">Brand Bulls</div>
+    <div class="service">Kris Gethin Gyms</div>
+    <div class="service">Level Up Gyms</div>
+    <div class="service">Chumbak Events</div>
+    <div class="service">Velora</div>
+    <div class="service">Refections Cafe</div>
+  </div>
+</section>
+
+<section>
+  <div class="big-text">MY PROCESS</div>
+  <div class="process">
+    <div class="glass">Understand Your Brand & Goals</div>
+    <div class="glass">Build ROI‑Focused Strategy</div>
+    <div class="glass">Launch & Monitor Campaigns</div>
+    <div class="glass">Optimise for Maximum Returns</div>
+  </div>
+</section>
+
+<section>
+  <div class="big-text">EVERYTHING YOU NEED<br><span class="accent">TO GROW</span></div>
+  <div class="services">
+    <div class="service"><h3>Paid Ads</h3><p>Meta ads optimised for reach, leads, and conversions not vanity metrics.</p></div>
+    <div class="service"><h3>Content Creation</h3><p>Scroll‑stopping captions, creatives, and content calendars.</p></div>
+    <div class="service"><h3>Social Media Management</h3><p>Consistent brand presence that attracts the right audience.</p></div>
+    <div class="service"><h3>Google My Business</h3><p>Optimisation for visibility, calls, and real leads.</p></div>
+    <div class="service"><h3>Website & SEO Analysis</h3><p>Data‑driven insights to improve performance.</p></div>
+    <div class="service"><h3>AI‑Powered Marketing</h3><p>Smart prompting for faster, better creatives.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="big-text">LET’S WORK<br><span class="accent">TOGETHER</span></div>
+  <div class="glass">
+    <p>Email: <a href="mailto:meharbhatia1947@gmail.com">meharbhatia1947@gmail.com</a></p>
+    <p>Phone: <a href="tel:9315856933">9315856933</a></p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Mehar Bhatia · Digital Marketing Portfolio
+</footer>
+
+</body>
+</html>
